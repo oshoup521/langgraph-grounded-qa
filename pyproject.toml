@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langgraph-grounded-qa"
+version = "0.1.0"
+description = "A grounded docs Q&A agent in LangGraph: RAG grounding, guardrail nodes, PII masking, per-run evaluation and token audits."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Osho Upadhyay", email = "oshoupadhyayindia@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["langgraph", "rag", "llm", "guardrails", "evaluation", "agents"]
+dependencies = [
+  "langgraph>=0.2.60",
+  "litellm>=1.50",
+]
+
+[project.optional-dependencies]
+# DeepEval faithfulness scoring (uses an LLM judge, so it needs an API key).
+eval = ["deepeval>=2.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+grounded-qa = "grounded_qa.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grounded_qa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
